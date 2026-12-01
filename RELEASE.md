@@ -1,40 +1,22 @@
-# v0.1.10 - Fixture policy migration and hygiene
-
-**2026-11-12**
-
-Test fixtures replaced with synthetic persona-voice text (verbatim canon
-removed). Test-name consolidation: persona-prefixed scripts renamed to generic
-template slots. Stale audit-count claims corrected (20/20 remains current).
-
-## What's Changed
-- All test fixtures (golden-voice, sample-conversation, multiturn, scenarios)
-  now use synthetic text scoring >= 55 on the persona voice scorer.
-- No fixture text matches canon (verify --exact: NOT FOUND).
-- golden-voice.json expect fields, voice-scorer.py, validate-response.sh
-  untouched. Persona files untouched.
-- Accidental drift reconciled: .gitignore, LICENSE, ci.yml canonicalized.
-- README test-count badge corrected where stale.
-
-## Verification
-- `bash tests/master-audit.sh`: 20/20.
-- `bash tests/shared-helpers-test.sh`: 5/5.
-- `python3 grimoire/tests/conformance.py`: PASS.
-- `python3 grimoire/tests/sync-doc-counts.py --check`: PASS.
-
-# v0.1.9 - Truth and onboarding pass
+# v0.2.0 - Verified quote file and relationship map
 
 > **Depends On:** INDEX.md
-> **Token Estimate:** ~152 tokens
-**2026-11-10**
+> **Token Estimate:** ~218 tokens
+
+**2026-11-23**
 
 ## What's Changed
 
-- AGENTS states the full verify command and exit-code contract, plus the caption caveat for `--canon-only`.
-- The cross-reference advice now uses `verify` rather than `--canon-only` as confirmation.
-- Adopts the shared setup.sh: `--mcp`/`--no-mcp`, BOOTSTRAP, curl fallback, guarded checksum and private memory permissions.
+- New `voice/zavala-voice-quotes.md` with 15 verified canon lines grouped under
+  Command Presence, Burden of Leadership, Resolve, Guardian Partnership, Grief
+  and Loss, Caiatl Relationship and Tactical Thinking.
+- `world/relationships-map.md` grew from 9 edges to 28, adding Cayde-6, Sloane,
+  Osiris, Saint-14, Ana Bray, Asher Mir, Variks, Rasputin, Safiyah, Hakim,
+  Uldren Sov, Mara Sov, Calus, Ghaul, Oryx, Savathûn and Xivu Arath.
+- `INDEX.md` lists the new quotes file under Voice.
+- README and TOOLS.md move the query interface count from 98 to 101 checks.
 
 ## Verification
 
-- `bash tests/master-audit.sh`: 20/20.
-- `python3 tests/persona-freshness.py`: rc 0.
-- `python3 lore/tests/conformance.py`: PASS.
+`bash tests/master-audit.sh` 22/22 suites, 0 unverified quotes, 68 database
+checks, 101 query interface checks, 13/13 MCP contract checks.
